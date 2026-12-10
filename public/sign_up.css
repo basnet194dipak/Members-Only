@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    background:
+        radial-gradient(circle at 15% 20%, #51328c 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #252c76 0%, transparent 35%),
+        #090b18;
+    color: #fff;
+}
+
+/* Main container */
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 38px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: rgba(21, 24, 48, 0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(25px);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.5),
+        0 0 40px rgba(139,92,246,0.08);
+    animation: slideUp 0.7s ease;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a78bfa,
+        #6366f1,
+        transparent
+    );
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px rgba(167,139,250,0.5));
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #fff, #bba7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9298b5;
+    font-size: 13px;
+    margin: 10px 0 32px;
+    line-height: 1.6;
+}
+
+/* Input groups */
+.input-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c5c9df;
+    margin-bottom: 9px;
+    letter-spacing: 0.4px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #303653;
+    border-radius: 11px;
+    background: #141831;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #686f8c;
+}
+
+input:hover {
+    border-color: #555b83;
+}
+
+input:focus {
+    border-color: #9b7aff;
+    background: #191d3b;
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.13);
+}
+
+/* Password */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toggle:hover {
+    color: #fff;
+}
+
+/* Validation errors */
+.error {
+    display: block;
+    color: #ff7185;
+    font-size: 11px;
+    margin-top: 7px;
+    min-height: 13px;
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    height: 51px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #8b5cf6, #6366f1);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(99,102,241,0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(139,92,246,0.4);
+    background: linear-gradient(110deg, #a78bfa, #818cf8);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Success message */
+.success {
+    text-align: center;
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Login link */
+.login {
+    text-align: center;
+    color: #858ba7;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.login a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.login a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 32px 23px;
+        border-radius: 19px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+}

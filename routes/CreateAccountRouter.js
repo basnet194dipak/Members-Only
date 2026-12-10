@@ -1,9 +1,8 @@
 import { Router } from "express";
-import { CreateAccountController } from "../controller/createAccountController.js";
+import {DisplaySignUp, CreateAccountController } from "../controller/createAccountController.js";
 
+let CreateAccountRouter = Router()
 
-const CreateAccountRouter = Router()
-
-CreateAccountRouter.get("/", CreateAccountController);
-
+CreateAccountRouter.get("/", DisplaySignUp);
+CreateAccountRouter.post("/",  CreateAccountController)
 export default CreateAccountRouter

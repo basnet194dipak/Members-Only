@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forum | Join Us</title>
-<link rel="stylesheet" href="../public/sign_up.css">
+<link rel="stylesheet" href="/sign_up.css">
 </head>
 
 <body>
@@ -17,30 +17,30 @@
     <h2>Join Our Forum</h2>
     <p class="subtitle">Create an account and join the community.</p>
 
-    <form id="signupForm" novalidate>
+    <form id="signupForm" action="/signup" method="POST">
 
         <div class="input-group">
             <label>First Name</label>
-            <input type="text" id="firstName" placeholder="Enter your first name">
+            <input type="text" id="firstName" placeholder="Enter your first name" name="first_name">
             <span class="error" id="firstError"></span>
         </div>
 
         <div class="input-group">
             <label>Last Name</label>
-            <input type="text" id="lastName" placeholder="Enter your last name">
+            <input type="text" id="lastName" placeholder="Enter your last name" name="last_name">
             <span class="error" id="lastError"></span>
         </div>
 
         <div class="input-group">
             <label>Username (Email)</label>
-            <input type="email" id="email" placeholder="example@email.com">
+            <input type="email" id="email" placeholder="example@email.com" name="user_name">
             <span class="error" id="emailError"></span>
         </div>
 
         <div class="input-group">
             <label>Password</label>
             <div class="password-wrapper">
-                <input type="password" id="password" placeholder="Create a password">
+                <input type="password" id="password" placeholder="Create a password" name="password">
                 <span class="toggle" onclick="togglePassword('password', this)">Show</span>
             </div>
             <span class="error" id="passwordError"></span>
@@ -147,10 +147,11 @@ form.addEventListener("submit", function(e) {
 
     // Success
     if (valid) {
+        form.submit();
         document.getElementById("successMessage").textContent =
             "✓ Registration form validated successfully!";
 
-        form.reset();
+        // form.reset();
 
         document.querySelectorAll(".toggle").forEach(el => {
             el.textContent = "Show";

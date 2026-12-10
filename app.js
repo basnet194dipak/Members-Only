@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 import homeRouter from "./routes/homerouter.js";
+import CreateAccountRouter from "./routes/CreateAccountRouter.js";
 
 let app = express();
 
@@ -18,8 +19,11 @@ const assetsPath = path.join(__dirname, "public");
 app.use(express.static(assetsPath));
 
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json())
 
-app.get("/", homeRouter);
+app.use("/signup", CreateAccountRouter)
+// app.use("/login/", LoginRouter)
+app.use("/", homeRouter);
 
 app.get("/{*splat}", (req, res) => {
   res.render("404");
