@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forum | Login</title>
+    <link rel="stylesheet" href="/login.css">
+</head>
+
+<body>
+
+<div class="login-container">
+    <div class="form-section">
+    <div class="welcome-section">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span><h2>Welcome back 👋</h2></span>
+        </div>
+
+        <div class="welcome-content">
+            <span class="tag">YOUR COMMUNITY AWAITS</span>
+
+           <p>Enter your details to access your account.</p>
+        </div>
+
+        <div class="community-card">
+            <p class="quote">
+                "A great community isn't just about sharing ideas.
+                It's about growing together."
+            </p>
+            <p class="author">— The ForumSpace Community</p>
+        </div>
+
+    </div>
+
+        <form id="loginForm" action="/login" method="POST">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        name="user_name"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+                <span class="error" id="emailError"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="input-wrapper password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <span class="toggle" onclick="togglePassword()">
+                        Show
+                    </span>
+                </div>
+
+                <span class="error" id="passwordError"></span>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In &nbsp; →
+            </button>
+
+            <p class="success" id="successMessage"></p>
+
+        </form>
+
+        <p class="signup-text">
+            New to ForumSpace?
+            <a href="sign_up.html">Create an account</a>
+        </p>
+
+        <div class="footer">
+            © 2026 ForumSpace. All rights reserved.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+
+function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".toggle");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+}
+
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    document.querySelectorAll(".error").forEach(el => {
+        el.textContent = "";
+    });
+
+    let valid = true;
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent =
+            "Please enter a valid email address.";
+        valid = false;
+    }
+
+    if (password.trim() === "") {
+        document.getElementById("passwordError").textContent =
+            "Password is required.";
+        valid = false;
+    }
+
+    if (valid) {
+        form.submit();
+    }
+});
+</script>
+
+</body>
+</html>
