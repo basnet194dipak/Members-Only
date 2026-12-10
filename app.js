@@ -6,6 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 import homeRouter from "./routes/homerouter.js";
 import CreateAccountRouter from "./routes/CreateAccountRouter.js";
+import LoginRouter from "./routes/LoginRouter.js"
 
 let app = express();
 
@@ -22,7 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json())
 
 app.use("/signup", CreateAccountRouter)
-// app.use("/login/", LoginRouter)
+app.use("/login/", LoginRouter)
 app.use("/", homeRouter);
 
 app.get("/{*splat}", (req, res) => {
