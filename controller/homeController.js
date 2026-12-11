@@ -2,7 +2,11 @@ import getAllMessages from "../database/getAllMessage.js";
 async function HomeController(req, res) {
   // returns all the messages available in the database
   const messages = await getAllMessages();
-  res.render("home", { messages });
+  res.render("home", {
+        isLoggedIn: Boolean(req.user),
+        user: req.user,
+        messages,
+    });
 }
 
 export default HomeController;

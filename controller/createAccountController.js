@@ -6,21 +6,25 @@ async function DisplaySignUp(req, res) {
     res.render("sign_up")
 }
 
-async function CreateAccountController(req, res) {
-    console.log("Reached here")
-    // console.log(req.body)
+async function CreateAccountController(req, res, next) {
     const {first_name, last_name, user_name, password} = req.body;
-    const hashed_password = await bcrypt.hash(password, 10)
-    console.log(password, hashed_password)
-    try{
-        const row = await CreateUsers(first_name, last_name, user_name, hashed_password)
-        // console.log(first_name, last_name, user_name, password)
-        console.log(row)
-        res.redirect("/home")
+    if (!first_name || !last_name || !user_name || !password) {
+        return res.status(400).send("All fields are required.");
     }
-    catch(error)
-    {
-        console.error(error)
+
+    try {
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const user = await CreateUsers(first_name, last_name, user_name, hashedPassword);
+
+        req.login(user, (error) => {
+            if (error) {
+                return next(error);
+            }
+
+            res.redirect("/home");
+        });
+    } catch (error) {
+        return next(error);
     }
 }
 

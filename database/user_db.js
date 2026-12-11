@@ -1,4 +1,3 @@
-import { query } from "express-validator"
 import { pool } from "./pool.js"
 
 // create users 
@@ -27,18 +26,12 @@ async function getAllusers(params) {
     
 }
 
-// return specific users 
-    // returns the row with specific username
+// Return the row with the matching username.
 async function getSpecificUser(username) {
-    console.log("I reached here");
-    console.log("Searching for:", username);
-
     const result = await pool.query(
         'SELECT * FROM usernames WHERE user_name = $1',
         [username]
     );
-
-    console.log("Database result:", result.rows[0]);
 
     return result.rows[0];
 }

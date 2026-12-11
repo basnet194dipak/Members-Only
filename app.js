@@ -6,50 +6,52 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 import homeRouter from "./routes/homerouter.js";
 import CreateAccountRouter from "./routes/CreateAccountRouter.js";
-import LoginRouter from "./routes/LoginRouter.js"
-import session  from "express-session";
+import LoginRouter from "./routes/LoginRouter.js";
+import session from "express-session";
 import passport from "passport";
-import Strategy from "passport-local"
+import PostRouter from "./routes/PostRouter.js";
 import "./config/passport.js";
-
 
 let app = express();
 
-// app.js
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
-// static content
-// app.js
 const assetsPath = path.join(__dirname, "public");
 app.use(express.static(assetsPath));
 
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json())
+app.use(express.json());
 
-app.use(session({ secret: "cats", resave: false, saveUninitialized: false }));
-app.use(passport.session());
+if (!process.env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET must be set in the environment");
+}
 
-
-app.use("/signup", CreateAccountRouter)
-app.use("/login/", LoginRouter)
-app.use("/", homeRouter);
-
-app.get("/{*splat}", (req, res) => {
-  res.render("404");
-});
-
-// Session middleware
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
 }));
 
-// Passport middleware
 app.use(passport.initialize());
 app.use(passport.session());
 
+app.use("/signup", CreateAccountRouter)
+app.use("/login/", LoginRouter)
+app.use("/create/", PostRouter)
+app.post("/logout", (req, res, next) => {
+  req.logout((error) => {
+    if (error) {
+      return next(error);
+    }
+
+    res.redirect("/");
+  });
+});
+app.use("/", homeRouter);
+app.get("/{*splat}", (req, res) => {
+  res.render("404");
+});
 
 const PORT = process.env.PORT || 3000;
 

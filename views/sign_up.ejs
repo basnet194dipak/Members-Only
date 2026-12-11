@@ -62,7 +62,7 @@
     </form>
 
     <p class="login">
-        Already have an account? <a href="login.html">Login</a>
+        Already have an account? <a href="/login">Login</a>
     </p>
 
 </div>
@@ -148,14 +148,6 @@ form.addEventListener("submit", function(e) {
     // Success
     if (valid) {
         form.submit();
-        document.getElementById("successMessage").textContent =
-            "✓ Registration form validated successfully!";
-
-        // form.reset();
-
-        document.querySelectorAll(".toggle").forEach(el => {
-            el.textContent = "Show";
-        });
     }
 });
 </script>

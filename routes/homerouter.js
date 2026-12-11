@@ -3,6 +3,6 @@ import HomeController from "../controller/homeController.js";
 
 let homeRouter = Router();
 
-homeRouter.get("/{home}/", HomeController);
+homeRouter.get(["/", "/home"], HomeController);
 
 export default homeRouter;

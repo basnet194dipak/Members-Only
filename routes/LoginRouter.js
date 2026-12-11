@@ -9,10 +9,7 @@ const LoginRouter = Router();
 
 LoginRouter.get("/", DisplayLoginController);
 
-LoginRouter.post("/", (req, res, next) => {
-    console.log(req.body);
-    next();
-}, passport.authenticate("local", {
+LoginRouter.post("/", passport.authenticate("local", {
     successRedirect: "/",
     failureRedirect: "/login",
     failureMessage: true,

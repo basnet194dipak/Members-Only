@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Form</title>
+    <link rel="stylesheet" href="/create_post.css">
+</head>
+<body>
+<div class="form-container">
+    <h2>Submit Information</h2>
+
+    <form action="/create/" method="POST">
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title"
+               placeholder="Enter Title" required>
+
+        <label for="created_at">Created At</label>
+        <input type="datetime-local" id="created_at"
+               name="created_at" required>
+
+        <label for="text">Text</label>
+        <textarea id="text" name="text"
+                  placeholder="Enter your text..." required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+</body>
+</html>
