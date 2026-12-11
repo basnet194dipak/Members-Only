@@ -1,10 +1,21 @@
 import { Router } from "express";
+import passport from "passport";
 
-import { DisplayLoginController, LoginController } from "../controller/login_Controller.js";
+import {
+    DisplayLoginController
+} from "../controller/login_Controller.js";
 
-const LoginRouter = Router()
+const LoginRouter = Router();
 
-LoginRouter.get("/", DisplayLoginController)
-LoginRouter.post("/", LoginController)
+LoginRouter.get("/", DisplayLoginController);
+
+LoginRouter.post("/", (req, res, next) => {
+    console.log(req.body);
+    next();
+}, passport.authenticate("local", {
+    successRedirect: "/",
+    failureRedirect: "/login",
+    failureMessage: true,
+}));
 
 export default LoginRouter;

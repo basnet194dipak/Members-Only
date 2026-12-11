@@ -44,5 +44,14 @@ async function getSpecificUser(username) {
 }
 
 
+// Return a specific user using their ID
+async function getUserById(id) {
+    const result = await pool.query(
+        "SELECT * FROM usernames WHERE id = $1",
+        [id]
+    );
+
+    return result.rows[0];
+}
   
-export {CreateUsers, getAllusers, getSpecificUser}
+export {CreateUsers, getAllusers, getSpecificUser,getUserById}
