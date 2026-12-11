@@ -9,6 +9,9 @@
 </head>
 
 <body>
+    <% if (locals.message) {%>
+    <h1><%= message %></h1>
+    <% } %>
 
 <div class="login-container">
     <div class="form-section">
@@ -44,7 +47,7 @@
                     <input
                         type="email"
                         id="email"
-                        name="user_name"
+                        name="user_names"
                         placeholder="you@example.com"
                         required
                     >
@@ -60,7 +63,7 @@
                     <input
                         type="password"
                         id="password"
-                        name="password"
+                        name="passwords"
                         placeholder="Enter your password"
                         required
                     >
