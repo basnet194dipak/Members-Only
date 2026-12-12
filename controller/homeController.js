@@ -5,6 +5,7 @@ async function HomeController(req, res) {
   res.render("home", {
         isLoggedIn: Boolean(req.user),
         user: req.user,
+        membership_status:req.user?.membership_status,
         messages,
     });
 }

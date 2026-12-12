@@ -50,7 +50,7 @@ app.post("/logout", (req, res, next) => {
 });
 app.use("/", homeRouter);
 app.get("/{*splat}", (req, res) => {
-  res.render("404");
+  res.render("404",{messages:"Server Error"});
 });
 
 const PORT = process.env.PORT || 3000;

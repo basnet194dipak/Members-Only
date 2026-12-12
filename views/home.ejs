@@ -6,21 +6,27 @@
     <title>Document</title>
 </head>
 <body>
-    <% if (isLoggedIn) { %>
+<% if (isLoggedIn) { %>
 
     <h2>Welcome, <%= user.user_name %>!</h2>
-    <a href="/create/">Create a post</a>
+
+    <% if (membership_status) { %>
+        <a href="/create/">Create a post</a>
+    <% } else { %>
+        <a href="/join">Join Club</a>
+    <% } %>
+
     <form action="/logout" method="POST">
         <button type="submit">Logout</button>
     </form>
 
-    <% } else { %>
+<% } else { %>
 
-        <h2>You are not logged in.</h2>
-        <a href="/login">Login</a>
-        <a href="/signup">Register</a>
+    <h2>You are not logged in.</h2>
+    <a href="/login">Login</a>
+    <a href="/signup">Register</a>
 
-    <% } %>
+<% } %>
 
 </body>
 </html>
