@@ -46,5 +46,27 @@ async function getUserById(id) {
 
     return result.rows[0];
 }
-  
-export {CreateUsers, getAllusers, getSpecificUser,getUserById}
+
+
+async function UpdateMembershipStatus(username) {
+     // sql command to change the membership status for given username 
+
+    try {
+        const result = await pool.query(
+            `UPDATE usernames
+             SET membership_status = NOT membership_status
+             WHERE user_name = $1
+             RETURNING *`,
+            [username]
+        );
+
+        return result.rows[0];
+
+    } catch (error) {
+        console.error("Error updating membership status:", error);
+        throw error;
+    }
+
+
+}
+export {CreateUsers, getAllusers, getSpecificUser,getUserById, UpdateMembershipStatus}
