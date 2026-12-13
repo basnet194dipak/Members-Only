@@ -20,12 +20,13 @@ CREATE TABLE IF NOT EXISTS posts (
   text TEXT NOT NULL
 );
 
-`
+`;
 
 async function main() {
   console.log("seeding...");
   const client = new Client({
-    connectionString: "postgresql://program21:program21@localhost:5432/members_only",
+    connectionString:
+      "postgresql://program21:program21@localhost:5432/members_only",
   });
   await client.connect();
   await client.query(SQL);

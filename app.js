@@ -27,18 +27,20 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET must be set in the environment");
 }
 
-app.use(session({
+app.use(
+  session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-}));
+  }),
+);
 
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use("/signup", CreateAccountRouter)
-app.use("/login/", LoginRouter)
-app.use("/create/", PostRouter)
+app.use("/signup", CreateAccountRouter);
+app.use("/login/", LoginRouter);
+app.use("/create/", PostRouter);
 app.post("/logout", (req, res, next) => {
   req.logout((error) => {
     if (error) {
@@ -51,7 +53,7 @@ app.post("/logout", (req, res, next) => {
 app.use("/", homeRouter);
 
 app.get("/{*splat}", (req, res) => {
-  res.render("404",{messages:"Server Error"});
+  res.render("404", { messages: "Server Error" });
 });
 
 const PORT = process.env.PORT || 3000;

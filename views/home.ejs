@@ -37,9 +37,9 @@
             <small>
                 By: <%= msg.first_name %> <%= msg.last_name %> 
                 Username: <%=msg.user_name%>
-                <% if (is_admin) { %>
-                    <button>Delete Post</button>
-                <% } %>
+                <form action="/delete-post/<%= msg.post_id %>" method="POST">
+                        <button type="submit">Delete Post</button>
+                </form>
             </small>
         <% } %>
         <p><%= msg.created_at %></p>

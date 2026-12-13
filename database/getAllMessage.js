@@ -1,8 +1,8 @@
-import {pool} from "./pool.js"
+import { pool } from "./pool.js";
 async function GetAllPosts() {
-    try {
-        const result = await pool.query(
-            `SELECT
+  try {
+    const result = await pool.query(
+      `SELECT
                 posts.id AS post_id,
                 posts.title,
                 posts.text AS message,
@@ -14,15 +14,14 @@ async function GetAllPosts() {
              FROM posts
              INNER JOIN usernames
                 ON posts.user_id = usernames.id
-             ORDER BY posts.created_at DESC`
-        );
+             ORDER BY posts.created_at DESC`,
+    );
 
-        return result.rows;
-
-    } catch (error) {
-        console.error("Error retrieving Posts:", error);
-        throw error;
-    }
+    return result.rows;
+  } catch (error) {
+    console.error("Error retrieving Posts:", error);
+    throw error;
+  }
 }
 
 export default GetAllPosts;
