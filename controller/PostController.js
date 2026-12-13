@@ -1,3 +1,4 @@
+import { CreatePost } from "../database/message_db.js"
 async function DisplayPostFourm(req, res) {
     let message
     if (req.user)
@@ -22,9 +23,26 @@ async function DisplayPostFourm(req, res) {
     
 }
 
-async function CreatePostController(params) {
-
+async function CreatePostController(req, res) {
     // create posts
+    const {title, text} = req.body
+    if (req.user)
+    {
+        const user_id = req.user?.id
+        try
+        {
+            await CreatePost(user_id, title, text)
+        }
+        catch (error)
+        {
+            console.error(error)
+        }
+    }
+    else{
+        console.log("User not logged in")
+    }
+
+
     
 }
 export {DisplayPostFourm, CreatePostController}
