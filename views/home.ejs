@@ -29,5 +29,23 @@
 
 <% } %>
 
+<% messages.forEach((msg) => { %>
+    <div class="post">
+        <h2><%= msg.title %></h2>
+        <p><%= msg.message %></p>
+        <% if (isLoggedIn) { %>
+            <small>
+                By: <%= msg.first_name %> <%= msg.last_name %> 
+                Username: <%=msg.user_name%>
+                <% if (is_admin) { %>
+                    <button>Delete Post</button>
+                <% } %>
+            </small>
+        <% } %>
+        <p><%= msg.created_at %></p>
+    </div>
+<% }); %>
+
+
 </body>
 </html>
